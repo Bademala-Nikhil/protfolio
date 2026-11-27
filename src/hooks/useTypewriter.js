@@ -1,36 +1,48 @@
-import { useState, useEffect } from 'react'
 
-export function useTypewriter(words, speed = 80, pause = 2000) {
-  const [text, setText] = useState('')
-  const [wordIndex, setWordIndex] = useState(0)
-  const [charIndex, setCharIndex] = useState(0)
-  const [deleting, setDeleting] = useState(false)
+import { useEffect, useState } from "react";
+
+export function useTypewriter(words, speed = 65, pause = 1800) {
+  const [typed, setTyped] = useState("");
 
   useEffect(() => {
-    const current = words[wordIndex]
+    if (!words?.length) return;
 
-    const timeout = setTimeout(() => {
+    let wordIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+    let timeout;
+
+    const animate = () => {
+      const currentWord = words[wordIndex];
+
       if (!deleting) {
-        setText(current.slice(0, charIndex + 1))
-        if (charIndex + 1 === current.length) {
-          setTimeout(() => setDeleting(true), pause)
-        } else {
-          setCharIndex((c) => c + 1)
+        charIndex++;
+        setTyped(currentWord.substring(0, charIndex));
+
+        if (charIndex >= currentWord.length) {
+          deleting = true;
+          timeout = setTimeout(animate, pause);
+          return;
         }
+
+        timeout = setTimeout(animate, speed);
       } else {
-        setText(current.slice(0, charIndex - 1))
-        if (charIndex - 1 === 0) {
-          setDeleting(false)
-          setWordIndex((w) => (w + 1) % words.length)
-          setCharIndex(0)
-        } else {
-          setCharIndex((c) => c - 1)
+        charIndex--;
+        setTyped(currentWord.substring(0, charIndex));
+
+        if (charIndex <= 0) {
+          deleting = false;
+          wordIndex = (wordIndex + 1) % words.length;
         }
+
+        timeout = setTimeout(animate, speed / 2);
       }
-    }, deleting ? speed / 2 : speed)
+    };
 
-    return () => clearTimeout(timeout)
-  }, [text, charIndex, deleting, wordIndex, words, speed, pause])
+    timeout = setTimeout(animate, speed);
 
-  return text
+    return () => clearTimeout(timeout);
+  }, [words, speed, pause]);
+
+  return typed;
 }

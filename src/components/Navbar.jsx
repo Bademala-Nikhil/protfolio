@@ -446,10 +446,6 @@ export default function Navbar() {
                   Download Resume
                   <ArrowUpRight size={16} />
                 </motion.a>
-
-                <p className="mt-4 text-center text-[11px] tracking-wider text-gray-500">
-                  LET'S BUILD SOMETHING GREAT
-                </p>
               </div>
             </motion.div>
           </>

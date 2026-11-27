@@ -316,15 +316,7 @@ export default function About() {
             </span>
           </h2>
 
-          <p className="
-            mt-6 2xl:mt-8
-            max-w-4xl 2xl:max-w-6xl
-            text-white/50
-            text-sm sm:text-base 2xl:text-xl
-            leading-8 2xl:leading-10
-          ">
-            {about.introduction}
-          </p>
+          
         </motion.div>
 
         {/* ================================= */}

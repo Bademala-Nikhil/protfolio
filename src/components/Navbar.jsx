@@ -388,7 +388,7 @@ export default function Navbar() {
               <div className="relative flex flex-col p-4 sm:p-6">
                 <div className="mb-3 flex items-center justify-between px-3">
                   <span className="text-xs uppercase tracking-[0.25em] font-bold text-violet-300">
-                    Navigation
+                    Nikhil
                   </span>
                   <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
                 </div>

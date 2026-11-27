@@ -15,7 +15,7 @@ export const personal = {
   bio: [
     "Associate Software Engineer with a strong interest in frontend development, Java Full Stack development, and building modern web applications.",
 
-    "Currently working at Stackly, developing responsive frontend experiences and integrating REST APIs to deliver seamless application functionality.",
+    "Developing responsive frontend experiences and integrating REST APIs to deliver seamless application functionality.",
 
     "Skilled in React.js, JavaScript, HTML5, CSS3, Tailwind CSS, Java, Spring Boot, Python, SQL, and database integration.",
 
@@ -36,7 +36,7 @@ export const about = {
   heading: "Building Digital Experiences That Matter.",
 
   introduction:
-    "I'm Bademala Nikhil, an Associate Software Engineer at Stackly with a background in Electronics and Communication Engineering. I enjoy developing modern, responsive, and user-friendly web applications.",
+    "I'm Bademala Nikhil, with a background in Electronics and Communication Engineering. I enjoy developing modern, responsive, and user-friendly web applications.",
 
   sections: [
     {
@@ -64,7 +64,7 @@ export const about = {
       id: 4,
       title: "Programming & Problem Solving",
       description:
-        "I have a strong foundation in Core Java, OOPs, Multithreading, Collections, Exception Handling, JDBC, and Java 8 fundamentals. I enjoy debugging problems and developing maintainable application logic.",
+        "I have a strong foundation in Python, Fastapi, Core Java, OOPs, Multithreading, Exception Handling, JDBC. I enjoy debugging problems and developing maintainable application logic.",
       icon: "Layers",
     },
     {
